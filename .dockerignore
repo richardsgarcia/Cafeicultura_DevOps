@@ -1,0 +1,26 @@
+# Git
+.git/
+
+# GitHub Actions
+.github/
+
+# Ambiente virtual
+.venv/
+
+# Arquivos temporários
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Testes não necessários na imagem de execução
+tests/
+
+# Front-end não necessário na imagem do back-end
+frontend/
+
+# Arquivos sensíveis
+.env
+*.pem
+
+# Dependências exclusivas de desenvolvimento
+requirements-dev.txt
