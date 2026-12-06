@@ -21,6 +21,3 @@ frontend/
 # Arquivos sensíveis
 .env
 *.pem
-
-# Dependências exclusivas de desenvolvimento
-requirements-dev.txt
