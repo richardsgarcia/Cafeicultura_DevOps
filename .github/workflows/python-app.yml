@@ -61,6 +61,14 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKER_USER }}/api_producao:latest
 
+      - name: Build and push Frontend Docker image
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: true
+          tags: ${{ secrets.DOCKER_USER }}/frontend_producao:latest
+
 
   # ETAPA 3: ATUALIZAR A EC2 DE PRODUCAO
 
@@ -80,15 +88,32 @@ jobs:
           script: |
             echo "Acesso Liberado"
 
+            # Atualizar imagem do backend
             sudo docker pull ${{ secrets.DOCKER_USER }}/api_producao:latest
 
+            # Atualizar imagem do frontend
+            sudo docker pull ${{ secrets.DOCKER_USER }}/frontend_producao:latest
+
+            # Parar containers antigos
             sudo docker stop api_producao 2>/dev/null || true
+            sudo docker stop frontend_producao 2>/dev/null || true
 
+            # Remover containers antigos
             sudo docker rm api_producao 2>/dev/null || true
+            sudo docker rm frontend_producao 2>/dev/null || true
 
+            # Iniciar backend
             sudo docker run \
               --name api_producao \
               -d \
               --restart unless-stopped \
               -p 8080:8080 \
               ${{ secrets.DOCKER_USER }}/api_producao:latest
+
+            # Iniciar frontend
+            sudo docker run \
+              --name frontend_producao \
+              -d \
+              --restart unless-stopped \
+              -p 80:80 \
+              ${{ secrets.DOCKER_USER }}/frontend_producao:latest
